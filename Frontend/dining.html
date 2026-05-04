@@ -1175,9 +1175,7 @@
         cartFab.addEventListener('click', () => cartModal.style.display = 'block');
         closeCartBtn.addEventListener('click', () => cartModal.style.display = 'none');
         window.addEventListener('click', (e) => { if (e.target === cartModal) cartModal.style.display = 'none'; });
-        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-            ? 'http://localhost:5000/api'
-            : `http://${window.location.hostname}:5000/api`;
+        const API_URL = 'https://resort-management-api.onrender.com/api';
 
         // Toast
         function showToast(message) {

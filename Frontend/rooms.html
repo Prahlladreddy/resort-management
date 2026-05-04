@@ -1510,10 +1510,8 @@
         // Global variable to store room data
         let roomDataCache = {};
 
-        // Dynamic API URL based on current host
-        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-            ? 'http://localhost:5000/api' 
-            : `http://${window.location.hostname}:5000/api`;
+        // Production backend URL (Render)
+        const API_URL = 'https://resort-management-api.onrender.com/api';
 
         // Fetch room data from backend
         async function fetchRoomData() {

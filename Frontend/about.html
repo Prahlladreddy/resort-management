@@ -2528,10 +2528,8 @@
       this.reset();
     });
 
-    // Authentication and Profile Management
-    const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? 'http://localhost:5000/api'
-      : `http://${window.location.hostname}:5000/api`;
+    // Production backend URL (Render)
+    const API_URL = 'https://resort-management-api.onrender.com/api';
 
     function updateAuthUI() {
       const authContainer = document.getElementById('auth-container');

@@ -2608,10 +2608,8 @@
         // Update weather on page load
         updateWeather();
         
-        // Real booking availability -> booking -> payment flow
-        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-            ? 'http://localhost:5000/api' 
-            : `http://${window.location.hostname}:5000/api`;
+        // Production backend URL (Render)
+        const API_URL = 'https://resort-management-api.onrender.com/api';
 
         const heroBookingForm = document.querySelector('#booking-modal .booking-form');
         const availabilityResultsContainer = document.createElement('div');
