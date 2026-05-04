@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SS Grand Resort - About</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #FF6700;
+      --secondary-color: #f4b400;
+      --dark-color: #111;
+      --light-color: #f9f9f9;
+      --text-color: #333;
+      --transition: all 0.3s ease;
+      /* Shared theme variables */
+      --bg-color: #ffffff;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background: var(--bg-color);
+      padding-top: 80px;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e55a00;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(15px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      transition: var(--transition);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar.scrolled {
+      padding: 10px 30px;
+      background: rgba(0, 0, 0, 0.95);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-family: "Playfair Display", serif;
+      padding-left: 40px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .logo::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      background: url('https://cdn-icons-png.flaticon.com/512/2593/2593545.png') no-repeat center/contain;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      margin-left: 30px;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      transition: var(--transition);
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      bottom: 0;
+      left: 0;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .auth-btn {
+      background: var(--primary-color);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(255, 103, 0, 0.2);
+    }
+
+    .auth-btn:hover {
+      background: #fff;
+      color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(255, 103, 0, 0.3);
+    }
+
+    /* Profile UI Styles */
+    .profile-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .profile-circle {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-color);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+      border: 2px solid #fff;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-circle:hover {
+      transform: scale(1.1);
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 1002;
+      overflow: hidden;
+    }
+
+    body.dark-mode .profile-dropdown {
+      background: #2d2d2d;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-dropdown.active {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 14px;
+      white-space: nowrap;
+      text-align: left;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.dark-mode .dropdown-item {
+      color: #f5f5f5;
+    }
+
+    .dropdown-item:hover {
+      background: #f0f0f0;
+    }
+
+    body.dark-mode .dropdown-item:hover {
+      background: #444;
+    }
+
+    .dropdown-item i {
+      font-size: 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1001;
+    }
+
+    /* Theme Switch Styles */
+    .theme-switch-wrapper {
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .theme-switch {
+      display: inline-block;
+      height: 24px;
+      position: relative;
+      width: 48px;
+    }
+
+    .theme-switch input {
+      display: none;
+    }
+
+    .theme-slider {
+      background-color: #555;
+      /* Dark Mode (Off) - Blueish gray like phone */
+      bottom: 0;
+      cursor: pointer;
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .theme-slider:before {
+      background-color: #fff;
+      bottom: 3px;
+      content: "";
+      height: 18px;
+      left: 4px;
+      position: absolute;
+      transition: .4s;
+      width: 18px;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked+.theme-slider {
+      background-color: #FF6700;
+      /* Light Mode (On) - Primary Orange */
+    }
+
+    input:checked+.theme-slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://cdn.pixabay.com/photo/2017/03/27/14/56/beach-2179624_1280.jpg") no-repeat center/cover;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-family: "Playfair Display", serif;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .breadcrumb a {
+      color: #fff;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--primary-color);
+    }
+
+    .breadcrumb span {
+      margin: 0 10px;
+      color: var(--primary-color);
+    }
+
+    /* About Section */
+    .about {
+      display: flex;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 5rem 5%;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 5%;
+      width: 100px;
+      height: 4px;
+      background: var(--primary-color);
+    }
+
+    .about .text {
+      flex: 1.5;
+      animation: fadeInLeft 1s ease;
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .about .text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .about .text h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .about .text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .about .text strong {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .about .icons {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      animation: fadeInRight 1s ease;
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .icon-box {
+      text-align: center;
+      background: var(--card-bg);
+      padding: 2rem;
+      border: 1px solid #eee;
+      transition: var(--transition);
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary-color);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .icon-box:hover::before {
+      transform: translateX(0);
+    }
+
+    .icon-box i {
+      font-size: 2.5rem;
+      color: var(--secondary-color);
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .icon-box:hover i {
+      transform: scale(1.2);
+      color: var(--primary-color);
+    }
+
+    .icon-box p {
+      font-weight: 500;
+      margin: 0;
+      transition: var(--transition);
+    }
+
+    .icon-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Stats Section */
+    .stats {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      padding: 4rem 5%;
+      color: white;
+      text-align: center;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .stat-box {
+      flex: 1;
+      min-width: 200px;
+      max-width: 250px;
+    }
+
+    .stat-box i {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-family: "Playfair Display", serif;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Vision & Mission */
+    .vision-mission {
+      padding: 5rem 5%;
+      background: var(--light-color);
+      text-align: center;
+      position: relative;
+    }
+
+    .vision-mission::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--primary-color);
+    }
+
+    .vision-mission h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      position: relative;
+      display: inline-block;
+    }
+
+    .vision-mission h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .vm-grid {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .vm-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      flex: 1 1 300px;
+      max-width: 450px;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vm-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--primary-color);
+      transform: scaleY(0);
+      transition: transform 0.5s ease;
+      transform-origin: bottom;
+    }
+
+    .vm-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .vm-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .vm-card h3 {
+      margin-bottom: 1.5rem;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      font-family: "Playfair Display", serif;
+      display: flex;
+      align-items: center;
+    }
+
+    .vm-card i {
+      margin-right: 10px;
+      font-size: 1.8rem;
+    }
+
+    .vm-card p {
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* Team Section */
+    .team {
+      padding: 5rem 5%;
+      text-align: center;
+    }
+
+    .team h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      position: relative;
+      display: inline-block;
+    }
+
+    .team h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-member {
+      background: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .member-img {
+      height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .team-member:hover .member-img img {
+      transform: scale(1.1);
+    }
+
+    .member-img::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.7));
+    }
+
+    .member-info {
+      padding: 1.5rem;
+    }
+
+    .member-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--dark-color);
+    }
+
+    .member-position {
+      color: var(--primary-color);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .member-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .member-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--light-color);
+      color: var(--dark-color);
+      transition: var(--transition);
+    }
+
+    .member-social a:hover {
+      background: var(--primary-color);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 5rem 5%;
+      background: var(--light-color);
+      text-align: center;
+    }
+
+    .testimonials h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      position: relative;
+      display: inline-block;
+    }
+
+    .testimonials h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .testimonial-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonial {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--primary-color);
+      opacity: 0.2;
+      font-family: "Playfair Display", serif;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .author-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: url('https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png') no-repeat center/cover;
+      margin-right: 15px;
+      border: 2px solid var(--primary-color);
+    }
+
+    .author-info h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+      color: var(--dark-color);
+    }
+
+    .author-info p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .testimonial-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      border: 1px solid #eee;
+      color: var(--dark-color);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .testimonial-btn:hover {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    /* Safety & Trust */
+    .safety {
+      padding: 5rem 5%;
+      text-align: center;
+    }
+
+    .safety h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      position: relative;
+      display: inline-block;
+    }
+
+    .safety h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .trust-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trust-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 103, 0, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+      transform: scale(0);
+      transition: transform 0.5s ease;
+    }
+
+    .trust-card:hover::before {
+      transform: scale(1);
+    }
+
+    .trust-card i {
+      font-size: 2.5rem;
+      color: var(--secondary-color);
+      margin-bottom: 1rem;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+
+    .trust-card:hover i {
+      transform: scale(1.2);
+      color: var(--primary-color);
+    }
+
+    .trust-card p {
+      font-weight: 500;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .trust-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://cdn.pixabay.com/photo/2017/08/07/19/59/hotel-2609436_1280.jpg') no-repeat center/cover;
+      padding: 5rem 5%;
+      text-align: center;
+      color: white;
+    }
+
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-family: "Playfair Display", serif;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary-color);
+      color: white;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(255, 103, 0, 0.3);
+    }
+
+    .cta-btn:hover {
+      background: white;
+      color: var(--primary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 103, 0, 0.4);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--dark-color);
+      color: white;
+      padding: 3rem 5% 1.5rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+      font-family: "Playfair Display", serif;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--primary-color);
+    }
+
+    .footer-section p {
+      margin-bottom: 1rem;
+      color: #bbb;
+      line-height: 1.8;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: #bbb;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-color);
+      padding-left: 5px;
+    }
+
+    .footer-contact i {
+      color: var(--primary-color);
+      margin-right: 10px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bbb;
+      font-size: 0.9rem;
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .about .text h2,
+    body.dark-mode .vision-mission h2,
+    body.dark-mode .safety h2,
+    body.dark-mode .team h2,
+    body.dark-mode .testimonials h2 {
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .about .text p {
+      color: #ddd;
+    }
+
+    body.dark-mode .icon-box,
+    body.dark-mode .vm-card,
+    body.dark-mode .trust-card,
+    body.dark-mode .team-member,
+    body.dark-mode .testimonial {
+      background: #2d2d2d;
+      color: #f5f5f5;
+      border-color: #444;
+    }
+
+    body.dark-mode .vision-mission,
+    body.dark-mode .testimonials {
+      background: #1a1a1a;
+    }
+
+    body.dark-mode .member-info,
+    body.dark-mode .author-info h4 {
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .vm-card p,
+    body.dark-mode .testimonial-text,
+    body.dark-mode .author-info p {
+      color: #ddd;
+    }
+
+    body.dark-mode .footer-section h3 {
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .footer-section p,
+    body.dark-mode .footer-links a,
+    body.dark-mode .footer-contact,
+    body.dark-mode .footer-bottom {
+      color: #bbb;
+    }
+
+    /* NEW FEATURES */
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 999;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--primary-color);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 999;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--secondary-color);
+      transform: translateY(-5px);
+    }
+
+    /* Gallery Section */
+    .gallery {
+      padding: 5rem 5%;
+      text-align: center;
+    }
+
+    .gallery h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      position: relative;
+      display: inline-block;
+    }
+
+    .gallery h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      height: 250px;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay i {
+      color: white;
+      font-size: 2rem;
+    }
+
+    /* Modal for Gallery */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      color: var(--primary-color);
+    }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .modal-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-btn:hover {
+      background: var(--primary-color);
+    }
+
+    /* Timeline Section */
+    .timeline {
+      padding: 5rem 5%;
+      background: var(--light-color);
+      position: relative;
+    }
+
+    .timeline h2 {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      text-align: center;
+      position: relative;
+    }
+
+    .timeline h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary-color);
+    }
+
+    .timeline-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: var(--primary-color);
+    }
+
+    .timeline-item {
+      width: 50%;
+      padding: 20px 40px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      width: 20px;
+      height: 20px;
+      background: var(--primary-color);
+      border-radius: 50%;
+    }
+
+    .timeline-item:nth-child(odd)::before {
+      right: -10px;
+    }
+
+    .timeline-item:nth-child(even)::before {
+      left: -10px;
+    }
+
+    .timeline-content {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline-year {
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .timeline-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-family: "Playfair Display", serif;
+    }
+
+    /* Newsletter Section */
+    .newsletter {
+      padding: 4rem 5%;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      text-align: center;
+    }
+
+    .newsletter-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .newsletter h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-family: "Playfair Display", serif;
+    }
+
+    .newsletter p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 30px 0 0 30px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .newsletter-btn {
+      background: var(--dark-color);
+      color: white;
+      border: none;
+      padding: 0 25px;
+      border-radius: 0 30px 30px 0;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .newsletter-btn:hover {
+      background: #000;
+    }
+
+    /* Team Modal Styles */
+    .team-modal {
+      max-width: 800px;
+      width: 90%;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .team-modal-header {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .team-modal-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-modal-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    }
+
+    .team-modal-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .team-modal-title {
+      font-size: 2rem;
+      color: var(--dark-color);
+      font-family: "Playfair Display", serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-modal-position {
+      color: var(--primary-color);
+      font-weight: 500;
+      font-size: 1.2rem;
+    }
+
+    .team-modal-bio {
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .team-modal-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .team-modal-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--light-color);
+      color: var(--dark-color);
+      transition: var(--transition);
+    }
+
+    .team-modal-social a:hover {
+      background: var(--primary-color);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Dark mode for team modal */
+    body.dark-mode .team-modal {
+      background: #2d2d2d;
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .team-modal-title {
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .team-modal-bio {
+      color: #ddd;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .about .text h2,
+      .vision-mission h2,
+      .safety h2,
+      .team h2,
+      .testimonials h2,
+      .gallery h2,
+      .timeline h2 {
+        font-size: 2.2rem;
+      }
+
+      .timeline-container::before {
+        left: 30px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 0;
+      }
+
+      .timeline-item::before {
+        left: 20px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .nav-links.active {
+        max-height: 500px;
+      }
+
+      .nav-links li {
+        margin: 15px 0;
+      }
+
+      .about {
+        flex-direction: column;
+      }
+
+      .about .icons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .vm-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-input {
+        border-radius: 30px;
+        margin-bottom: 10px;
+      }
+
+      .newsletter-btn {
+        border-radius: 30px;
+        padding: 15px;
+      }
+
+      .team-modal {
+        width: 95%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .about .icons {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .about .text h2,
+      .vision-mission h2,
+      .safety h2,
+      .team h2,
+      .testimonials h2,
+      .gallery h2,
+      .timeline h2 {
+        font-size: 1.8rem;
+      }
+
+      .cta h2 {
+        font-size: 2rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-modal-body {
+        padding: 1.5rem;
+      }
+
+      .team-modal-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Profile UI Styles */
+    .profile-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .profile-circle {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-color);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+      border: 2px solid #fff;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-circle:hover {
+      transform: scale(1.1);
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 1002;
+      overflow: hidden;
+    }
+
+    body.dark-mode .profile-dropdown {
+      background: #2d2d2d;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-dropdown.active {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 14px;
+      white-space: nowrap;
+      text-align: left;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.dark-mode .dropdown-item {
+      color: #f5f5f5;
+    }
+
+    .dropdown-item:hover {
+      background: #f0f0f0;
+    }
+
+    body.dark-mode .dropdown-item:hover {
+      background: #444;
+    }
+
+    .dropdown-item i {
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <nav class="navbar" id="navbar">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a href="index.html" class="logo">S.S GRAND RESORT</a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="dining.html">Dining</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <div class="theme-switch-wrapper">
+              <label class="theme-switch" for="themeCheckbox">
+                <input type="checkbox" id="themeCheckbox" />
+                <div class="theme-slider"></div>
+              </label>
+            </div>
+          </li>
+          <li id="auth-container">
+            <a href="signin.html" class="auth-btn">Login / Register</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- About Content -->
+  <section class="about">
+    <div class="text">
+      <h2>ABOUT US</h2>
+      <p>
+        Located on the golden sands of <strong>Ramapuram Beach Road, Kothapeta</strong>, near Chirala Engineering
+        College,
+        SS Grand Resort has been a serene retreat for families, travelers, and explorers.
+        Nestled in the coastal beauty of Prakasam District (523157), the resort combines modern comfort with the charm
+        of Andhra's seaside culture.
+      </p>
+      <p>
+        From the sound of the waves to lush coconut groves, SS Grand Resort is designed to create timeless experiences —
+        whether it's a family vacation, a romantic getaway, or a peaceful solo escape.
+      </p>
+    </div>
+
+    <div class="icons">
+      <div class="icon-box"><i class="fa-solid fa-wifi"></i>
+        <p>Free Internet</p>
+      </div>
+      <div class="icon-box"><i class="fa-solid fa-spa"></i>
+        <p>Spa & Beauty</p>
+      </div>
+      <div class="icon-box"><i class="fa-solid fa-futbol"></i>
+        <p>Sports Activity</p>
+      </div>
+      <div class="icon-box"><i class="fa-solid fa-taxi"></i>
+        <p>Airport Taxi</p>
+      </div>
+      <div class="icon-box"><i class="fa-solid fa-utensils"></i>
+        <p>Breakfast</p>
+      </div>
+      <div class="icon-box"><i class="fa-solid fa-tv"></i>
+        <p>LCD View</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="timeline">
+    <h2>OUR JOURNEY</h2>
+    <div class="timeline-container">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2010</div>
+          <h3 class="timeline-title">Foundation</h3>
+          <p>SS Grand Resort was established with a vision to create a luxurious beachfront retreat in the heart of
+            Andhra Pradesh.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2013</div>
+          <h3 class="timeline-title">Expansion</h3>
+          <p>Added 20 new luxury rooms and a state-of-the-art conference facility to cater to business travelers.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2016</div>
+          <h3 class="timeline-title">Award Recognition</h3>
+          <p>Received the "Best Coastal Resort in Andhra Pradesh" award for exceptional service and facilities.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2020</div>
+          <h3 class="timeline-title">Renovation</h3>
+          <p>Completed a major renovation project, upgrading all rooms with modern amenities and eco-friendly features.
+          </p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2023</div>
+          <h3 class="timeline-title">Sustainability Initiative</h3>
+          <p>Launched our "Green Resort" initiative with solar power installation and waste management programs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat-box">
+        <i class="fas fa-hotel"></i>
+        <div class="stat-number" data-target="50">0</div>
+        <div class="stat-label">Luxury Rooms</div>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-users"></i>
+        <div class="stat-number" data-target="5000">0</div>
+        <div class="stat-label">Happy Guests</div>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-award"></i>
+        <div class="stat-number" data-target="15">0</div>
+        <div class="stat-label">Awards Won</div>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-utensils"></i>
+        <div class="stat-number" data-target="3">0</div>
+        <div class="stat-label">Restaurants</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="vision-mission">
+    <h2>OUR VISION & MISSION</h2>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <h3><i class="fa-solid fa-eye"></i> Vision</h3>
+        <p>To become Andhra Pradesh's most trusted seaside destination, offering a harmonious blend of luxury, culture,
+          and natural beauty.</p>
+      </div>
+      <div class="vm-card">
+        <h3><i class="fa-solid fa-bullseye"></i> Mission</h3>
+        <p>To provide memorable stays with warm hospitality, sustainable practices, and authentic coastal experiences
+          for every guest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <h2>RESORT GALLERY</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-index="0">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.M1K2yUGUleAGNC83p5y5SwHaE7?pid=Api&P=0&h=220">
+        <div class="gallery-overlay">
+          <i class="fas fa-search-plus"></i>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="1">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.6lM-6nO0gOk-hRjqGN6VLAHaEK?pid=Api&P=0&h=220">
+        <div class="gallery-overlay">
+          <i class="fas fa-search-plus"></i>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="2">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.sSqyljFEcp4dBqvw57b0EQHaEG?pid=Api&P=0&h=220">
+        <div class="gallery-overlay">
+          <i class="fas fa-search-plus"></i>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="3">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.N6TpN_cUNdScM3a_UnpTDAHaEj?pid=Api&P=0&h=220">
+        <div class="gallery-overlay">
+          <i class="fas fa-search-plus"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team">
+    <h2>MEET OUR TEAM</h2>
+    <div class="team-grid">
+      <div class="team-member" data-member="0">
+        <div class="member-img">
+          <img src="images/cr.jpg">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Prahllad Reddy</div>
+          <div class="member-position">General Manager</div>
+          <div class="member-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-member" data-member="1">
+        <div class="member-img">
+          <img src="images/lasya1.jpg">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Lasya</div>
+          <div class="member-position">Head of Hospitality</div>
+          <div class="member-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-member" data-member="2">
+        <div class="member-img">
+          <img src="images/srikanth.jpg">
+        </div>
+        <div class="member-info">
+          <div class="member-name">Srikanth</div>
+          <div class="member-position">Executive Chef</div>
+          <div class="member-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>GUEST TESTIMONIALS</h2>
+    <div class="testimonial-container">
+      <div class="testimonial">
+        <p class="testimonial-text">Our stay at SS Grand Resort was absolutely magical! The beachfront location,
+          luxurious amenities, and exceptional service made our vacation unforgettable. We can't wait to return!</p>
+        <div class="testimonial-author">
+          <div class="author-img"></div>
+          <div class="author-info">
+            <h4>Sneha Patel</h4>
+            <p>Mumbai, India</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-controls">
+        <button class="testimonial-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="testimonial-btn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety & Trust -->
+  <section class="safety">
+    <h2>SAFETY & TRUST</h2>
+    <div class="trust-grid">
+      <div class="trust-card"><i class="fa-solid fa-shield-halved"></i>
+        <p>24/7 Security</p>
+      </div>
+      <div class="trust-card"><i class="fa-solid fa-broom"></i>
+        <p>Hygiene Standards</p>
+      </div>
+      <div class="trust-card"><i class="fa-solid fa-user-nurse"></i>
+        <p>First Aid & Medical Support</p>
+      </div>
+      <div class="trust-card"><i class="fa-solid fa-hands-holding-circle"></i>
+        <p>Eco-Friendly Practices</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter">
+    <div class="newsletter-content">
+      <h2>Stay Updated</h2>
+      <p>Subscribe to our newsletter for exclusive offers and updates</p>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-content">
+      <h2>Ready for Your Perfect Getaway?</h2>
+      <p>Book your stay at SS Grand Resort today and experience the ultimate seaside luxury.</p>
+      <a href="index.html#booking" class="cta-btn">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About SS Grand Resort</h3>
+        <p>Nestled on the golden sands of Ramapuram Beach, SS Grand Resort offers a perfect blend of luxury and natural
+          beauty for an unforgettable coastal experience.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="dining.html">Dining</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Ramapuram Beach Road, Kothapeta, Near Chirala Engineering College,
+            Prakasam District, 523157</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> info@ssgrandresort.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SS Grand Resort. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Gallery Modal -->
+  <div class="modal" id="galleryModal">
+    <div class="modal-content">
+      <span class="modal-close" id="modalClose">&times;</span>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-nav">
+        <button class="modal-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="modal-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Member Modal -->
+  <div class="modal" id="teamModal">
+    <div class="team-modal">
+      <div class="team-modal-header">
+        <img id="teamModalImage" src="" alt="">
+      </div>
+      <div class="team-modal-body">
+        <h2 class="team-modal-title" id="teamModalName"></h2>
+        <p class="team-modal-position" id="teamModalPosition"></p>
+        <p class="team-modal-bio" id="teamModalBio"></p>
+        <div class="team-modal-social" id="teamModalSocial">
+          <!-- Social links will be populated by JS -->
+        </div>
+      </div>
+      <span class="modal-close" id="teamModalClose">&times;</span>
+    </div>
+  </div>
+
+  <script>
+    // Menu toggle functionality
+    document.getElementById('menuToggle').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+
+    // Close menu when clicking on a link
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Stats counter animation
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+
+    const countUp = () => {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(countUp, 10);
+        } else {
+          counter.innerText = target;
+        }
+      });
+    };
+
+    // Trigger counter animation when stats section is in view
+    const statsSection = document.querySelector('.stats');
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        countUp();
+        statsObserver.unobserve(statsSection);
+      }
+    }, { threshold: 0.5 });
+
+    statsObserver.observe(statsSection);
+
+    // Testimonial slider
+    const testimonials = [
+      {
+        text: "Our stay at SS Grand Resort was absolutely magical! The beachfront location, luxurious amenities, and exceptional service made our vacation unforgettable. We can't wait to return!",
+        name: "Sneha Patel",
+        location: "Mumbai, India"
+      },
+      {
+        text: "The perfect blend of luxury and natural beauty. The staff went above and beyond to make our anniversary celebration special. Highly recommended!",
+        name: "Amit and Neha Sharma",
+        location: "Bangalore, India"
+      },
+      {
+        text: "From the stunning ocean views to the delicious cuisine, every aspect of our stay exceeded expectations. A true paradise by the sea!",
+        name: "Robert Johnson",
+        location: "Sydney, Australia"
+      }
+    ];
+
+    let currentTestimonial = 0;
+    const testimonialElement = document.querySelector('.testimonial-text');
+    const authorNameElement = document.querySelector('.author-info h4');
+    const authorLocationElement = document.querySelector('.author-info p');
+    const prevBtn = document.querySelector('.testimonial-btn:first-child');
+    const nextBtn = document.querySelector('.testimonial-btn:last-child');
+
+    const updateTestimonial = () => {
+      testimonialElement.textContent = testimonials[currentTestimonial].text;
+      authorNameElement.textContent = testimonials[currentTestimonial].name;
+      authorLocationElement.textContent = testimonials[currentTestimonial].location;
+    };
+
+    prevBtn.addEventListener('click', () => {
+      currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+      updateTestimonial();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      updateTestimonial();
+    });
+
+    // Auto-rotate testimonials
+    setInterval(() => {
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      updateTestimonial();
+    }, 5000);
+
+    // Add animation on scroll
+    document.addEventListener('DOMContentLoaded', function () {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observe elements for animation
+      const elementsToAnimate = document.querySelectorAll('.icon-box, .vm-card, .trust-card, .team-member, .testimonial, .timeline-content, .gallery-item');
+      elementsToAnimate.forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+      });
+    });
+
+    // NEW FEATURES JAVASCRIPT
+
+    // Progress Bar
+    window.addEventListener('scroll', function () {
+      const winHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const scrollTop = window.pageYOffset;
+      const scrollPercent = (scrollTop / (docHeight - winHeight)) * 100;
+      document.getElementById('progressBar').style.width = scrollPercent + '%';
+    });
+
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function () {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('active');
+      } else {
+        backToTopBtn.classList.remove('active');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', function () {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Gallery Modal
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const modal = document.getElementById('galleryModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalClose = document.getElementById('modalClose');
+    const prevModalBtn = document.getElementById('prevBtn');
+    const nextModalBtn = document.getElementById('nextBtn');
+
+    let currentImageIndex = 0;
+    const galleryImages = [
+      'https://tse1.mm.bing.net/th/id/OIP.M1K2yUGUleAGNC83p5y5SwHaE7?pid=Api&P=0&h=220',
+      'https://tse4.mm.bing.net/th/id/OIP.6lM-6nO0gOk-hRjqGN6VLAHaEK?pid=Api&P=0&h=220',
+      'https://tse2.mm.bing.net/th/id/OIP.sSqyljFEcp4dBqvw57b0EQHaEG?pid=Api&P=0&h=220',
+      'https://tse2.mm.bing.net/th/id/OIP.N6TpN_cUNdScM3a_UnpTDAHaEj?pid=Api&P=0&h=220'
+    ];
+
+    galleryItems.forEach((item, index) => {
+      item.addEventListener('click', function () {
+        currentImageIndex = parseInt(this.getAttribute('data-index'));
+        modalImage.src = galleryImages[currentImageIndex];
+        modal.classList.add('active');
+      });
+    });
+
+    modalClose.addEventListener('click', function () {
+      modal.classList.remove('active');
+    });
+
+    prevModalBtn.addEventListener('click', function () {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      modalImage.src = galleryImages[currentImageIndex];
+    });
+
+    nextModalBtn.addEventListener('click', function () {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      modalImage.src = galleryImages[currentImageIndex];
+    });
+
+    // Close modal when clicking outside the image
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+
+    const teamMembers = [
+      {
+        name: 'Prahllad Reddy',
+        position: 'General Manager',
+        image: 'images/cr.jpg',
+        bio: 'With over 15 years of experience in luxury hospitality, Prahllad leads SS Grand Resort with a passion for excellence and guest satisfaction.',
+        social: {
+          facebook: '#',
+          twitter: '#',
+          linkedin: '#'
+        }
+      },
+      {
+        name: 'Lasya',
+        position: 'Head of Hospitality',
+        image: 'images/lasya1.jpg',
+        bio: 'Lasya ensures that every guest experiences the warmth and charm of true coastal hospitality, overseeing all guest services and housekeeping.',
+        social: {
+          facebook: '#',
+          twitter: '#',
+          linkedin: '#'
+        }
+      },
+      {
+        name: 'Srikanth',
+        position: 'Executive Chef',
+        image: 'images/srikanth.jpg',
+        bio: 'Chef Srikanth brings the flavors of Andhra to life, specializing in fresh seafood and traditional coastal cuisine that delights the palate.',
+        social: {
+          facebook: '#',
+          twitter: '#',
+          linkedin: '#'
+        }
+      }
+    ];
+
+    const teamCards = document.querySelectorAll('.team-member');
+    const teamModal = document.getElementById('teamModal');
+    const teamModalClose = document.getElementById('teamModalClose');
+    const teamModalImage = document.getElementById('teamModalImage');
+    const teamModalName = document.getElementById('teamModalName');
+    const teamModalPosition = document.getElementById('teamModalPosition');
+    const teamModalBio = document.getElementById('teamModalBio');
+    const teamModalSocial = document.getElementById('teamModalSocial');
+
+    teamCards.forEach(card => {
+      card.addEventListener('click', function () {
+        const memberIndex = parseInt(this.getAttribute('data-member'));
+        const member = teamMembers[memberIndex];
+
+        teamModalImage.src = member.image;
+        teamModalName.textContent = member.name;
+        teamModalPosition.textContent = member.position;
+        teamModalBio.textContent = member.bio;
+
+        // Populate social links
+        teamModalSocial.innerHTML = `
+          <a href="${member.social.facebook}"><i class="fab fa-facebook-f"></i></a>
+          <a href="${member.social.twitter}"><i class="fab fa-twitter"></i></a>
+          <a href="${member.social.linkedin}"><i class="fab fa-linkedin-in"></i></a>
+        `;
+
+        teamModal.classList.add('active');
+      });
+    });
+
+    teamModalClose.addEventListener('click', function () {
+      teamModal.classList.remove('active');
+    });
+
+    // Close team modal when clicking outside
+    teamModal.addEventListener('click', function (e) {
+      if (e.target === teamModal) {
+        teamModal.classList.remove('active');
+      }
+    });
+
+    // Newsletter Form Submission
+    const newsletterForm = document.querySelector('.newsletter-form');
+    newsletterForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = this.querySelector('.newsletter-input').value;
+      alert(`Thank you for subscribing with ${email}! You'll receive our latest offers soon.`);
+      this.reset();
+    });
+
+    // Authentication and Profile Management
+    const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? 'http://localhost:5000/api'
+      : `http://${window.location.hostname}:5000/api`;
+
+    function updateAuthUI() {
+      const authContainer = document.getElementById('auth-container');
+      if (!authContainer) return;
+
+      const userData = localStorage.getItem('user');
+      if (userData) {
+        try {
+          const user = JSON.parse(userData);
+          const displayName = user.name || user.username || user.email || 'User';
+          const initial = displayName.charAt(0).toUpperCase();
+
+          authContainer.innerHTML = `
+                    <div class="profile-container">
+                        <div class="profile-circle" id="profileCircle">${initial}</div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="dropdown-item" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+          const profileCircle = document.getElementById('profileCircle');
+          if (profileCircle) {
+            profileCircle.addEventListener('click', function (e) {
+              e.stopPropagation();
+              const dropdown = document.getElementById('profileDropdown');
+              if (dropdown) dropdown.classList.toggle('active');
+            });
+          }
+
+          const logoutBtn = document.getElementById('logoutBtn');
+          if (logoutBtn) {
+            logoutBtn.addEventListener('click', logout);
+          }
+
+          document.addEventListener('click', function () {
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown) dropdown.classList.remove('active');
+          });
+        } catch (err) {
+          console.error('Auth UI error:', err);
+          authContainer.innerHTML = '<a href="signin.html" class="auth-btn">Login / Register</a>';
+        }
+      } else {
+        authContainer.innerHTML = '<a href="signin.html" class="auth-btn">Login / Register</a>';
+      }
+    }
+
+    async function logout() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const userId = user ? user.id : null;
+
+      try {
+        await fetch(`${API_URL}/auth/logout`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId })
+        });
+      } catch (err) {
+        console.error('Logout logging failed:', err);
+      }
+
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.reload();
+    }
+
+    updateAuthUI();
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAuthUI();
+      window.addEventListener('load', updateAuthUI);
+
+      // Dark mode toggle (Switch UI)
+      const themeCheckbox = document.getElementById('themeCheckbox');
+
+      // Load theme preference
+      // Default is Light Mode (checked) if no preference or preference is light
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (themeCheckbox) themeCheckbox.checked = false; // OFF = Dark
+      } else {
+        document.body.classList.remove('dark-mode');
+        if (themeCheckbox) themeCheckbox.checked = true; // ON = Light
+      }
+
+      if (themeCheckbox) {
+        themeCheckbox.addEventListener('change', function () {
+          if (this.checked) {
+            // Switch ON = Light Mode
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('theme', 'light');
+          } else {
+            // Switch OFF = Dark Mode
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('theme', 'dark');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finances | S.S Grand Resort Admin</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="animate-fade">
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <span>S.S GRAND</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Users</span>
+                </a>
+                <a href="bookings.html" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Room Bookings</span>
+                </a>
+                <a href="food-orders.html" class="nav-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Food Orders</span>
+                </a>
+                <a href="payments.html" class="nav-item active">
+                    <i class="fas fa-wallet"></i>
+                    <span>Finances</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-power-off"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <main class="main-wrapper">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="flex-center" style="gap: 1.5rem;">
+                    <button id="sidebarToggle" class="icon-btn">
+                        <i class="fas fa-stream"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search transactions by ID or customer name...">
+                    </div>
+                </div>
+
+                <div class="nav-actions">
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="themeToggle">
+                            <input type="checkbox" id="themeToggle" />
+                            <div class="theme-slider round"></div>
+                        </label>
+                    </div>
+                    <div class="profile-widget">
+                        <img src="https://ui-avatars.com/api/?name=Super+Admin&background=FF6700&color=000" alt="Profile" class="profile-img">
+                        <div class="profile-info">
+                            <span class="name admin-name">Admin</span>
+                            <span class="role" style="font-size: 0.75rem; color: var(--primary); font-weight:700;">ACCOUNTS</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header flex-between">
+                    <div>
+                        <h1>Financial Ledger</h1>
+                        <div class="breadcrumb">Home / Transcation Audit</div>
+                    </div>
+                    <button class="btn btn-primary" id="exportCsvBtn">
+                        <i class="fas fa-file-export"></i>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="stats-grid" style="margin-top: 2rem;">
+                    <div class="card stat-card animate-fade" style="border-left: 4px solid var(--primary); animation-delay: 0.1s;">
+                        <span class="label text-muted">Total Collected</span>
+                        <div class="value" style="font-size: 2rem; font-weight: 800; color: var(--primary);" id="totalRevenueEl">₹0.00</div>
+                    </div>
+                    <div class="card stat-card animate-fade" style="border-left: 4px solid var(--success); animation-delay: 0.2s;">
+                        <span class="label text-muted">Settled Payouts</span>
+                        <div class="value" style="font-size: 2rem; font-weight: 800; color: var(--success);" id="totalTxEl">0</div>
+                    </div>
+                    <div class="card stat-card animate-fade" style="border-left: 4px solid var(--danger); animation-delay: 0.3s;">
+                        <span class="label text-muted">Pending Refunds</span>
+                        <div class="value" style="font-size: 2rem; font-weight: 800; color: var(--danger);" id="totalRefundsEl">₹0.00</div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="card" style="padding: 0; overflow: hidden; margin-top: 1rem;">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TXN Hash</th>
+                                    <th>Guest Entity</th>
+                                    <th>Collection</th>
+                                    <th>Gateaway</th>
+                                    <th>Settlement Date</th>
+                                    <th>Final Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/payments.js"></script>
+</body>
+</html>

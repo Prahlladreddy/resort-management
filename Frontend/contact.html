@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Grand Resort - Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #FF6700;
+            --secondary-color: #f4b400;
+            --dark-color: #121212;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            /* Shared theme variables */
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #2a2a2a;
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .topbar {
+            background: var(--secondary-color);
+        }
+
+        body.dark-mode .contact-form {
+            background: #2a2a2a;
+            border-color: #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .info-item {
+            background: #2a2a2a;
+            border-color: #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .footer {
+            background: #1a1a1a;
+        }
+
+        body.dark-mode .faq-item {
+            background: #2a2a2a;
+            border-color: #444;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .faq-item.active {
+            background: #333;
+        }
+
+        body.dark-mode .faq-question {
+            background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
+            border-bottom: 1px solid #444;
+        }
+
+        body.dark-mode .faq-answer {
+            background: #2a2a2a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .newsletter-form input {
+            background: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .section-title::after {
+            background-color: var(--secondary-color);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-family: Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            font-family: Verdana, sans-serif;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .auth-btn {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: Verdana, sans-serif;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .auth-btn:hover {
+            background: #fff;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 103, 0, 0.3);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+        }
+
+        /* Theme Switch Styles */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 48px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .theme-slider {
+            background-color: #555;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .theme-slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input:checked+.theme-slider {
+            background-color: #FF6700;
+        }
+
+        input:checked+.theme-slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Profile UI Styles */
+        .profile-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            border: 2px solid #fff;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1002;
+            overflow: hidden;
+        }
+
+        body.dark-mode .profile-dropdown {
+            background: #2d2d2d;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-dropdown.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 14px;
+            white-space: nowrap;
+            text-align: left;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-mode .dropdown-item {
+            color: #f5f5f5;
+        }
+
+        .dropdown-item:hover {
+            background: #f0f0f0;
+        }
+
+        body.dark-mode .dropdown-item:hover {
+            background: #444;
+        }
+
+        .dropdown-item i {
+            font-size: 16px;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            margin-top: 70px;
+            box-shadow: 0 2px 10px rgba(244, 180, 0, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            background: url("https://cdn.pixabay.com/photo/2017/03/27/14/56/beach-2179624_1280.jpg") no-repeat center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .breadcrumb {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #fff;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+            margin: 0 5px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section - Enhanced */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--light-color);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--primary-color) 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-form-wrapper {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .contact-form-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 1.5rem 2rem;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-form-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .contact-form {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group label i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: var(--transition);
+            font-size: 1rem;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 103, 0, 0.1);
+        }
+
+        .form-group input:focus+label,
+        .form-group textarea:focus+label {
+            color: var(--primary-color);
+        }
+
+        .form-group .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus~.input-icon,
+        .form-group textarea:focus~.input-icon {
+            color: var(--primary-color);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 103, 0, 0.3);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 103, 0, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn i {
+            margin-left: 8px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.8rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s ease;
+        }
+
+        .info-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-top: 0.2rem;
+            background: rgba(255, 103, 0, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .info-item:hover i {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .info-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .info-item p {
+            margin-bottom: 0;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Social Media Links */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 103, 0, 0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 8px 20px rgba(244, 180, 0, 0.3);
+        }
+
+        /* FAQ Section - Enhanced */
+        .faq-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--primary-color) 100%);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .faq-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .faq-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .faq-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .faq-item.active {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 103, 0, 0.2);
+            border-color: var(--secondary-color);
+        }
+
+        .faq-item.active::before {
+            transform: scaleX(1);
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+        }
+
+        .faq-question {
+            padding: 1.8rem 2rem;
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            user-select: none;
+        }
+
+        .faq-question::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            opacity: 0.5;
+        }
+
+        .faq-item.active .faq-question::after {
+            opacity: 0;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--primary-color);
+        }
+
+        .faq-question .question-text {
+            padding-right: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .faq-question .question-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-question .question-icon {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 103, 0, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 103, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 103, 0, 0);
+            }
+        }
+
+        .faq-question .toggle-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: rgba(244, 180, 0, 0.1);
+            border-radius: 50%;
+        }
+
+        .faq-item.active .faq-question .toggle-icon {
+            transform: rotate(180deg);
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fff;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem 2rem 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .faq-answer p {
+            margin-bottom: 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .faq-answer p::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* FAQ Categories */
+        .faq-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .faq-category-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--text-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 103, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .faq-category-btn:hover::before {
+            left: 100%;
+        }
+
+        .faq-category-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 103, 0, 0.2);
+        }
+
+        .faq-category-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* FAQ Search */
+        .faq-search {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .faq-search input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .faq-search input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 103, 0, 0.1);
+        }
+
+        .faq-search button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-search button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .map-container {
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+        }
+
+        .map-caption {
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #e0a500 100%);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("https://cdn.pixabay.com/photo/2017/03/27/14/56/beach-2179624_1280.jpg") no-repeat center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .newsletter-section p {
+            color: white;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 0;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .newsletter-form button:hover {
+            background: #e55a00;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Form Success Message */
+        .form-message {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                max-height: 500px;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+
+            .newsletter-form input {
+                border-radius: 10px 10px 0 0;
+                margin-bottom: 0;
+            }
+
+            .newsletter-form button {
+                border-radius: 0 0 10px 10px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-links {
+                align-items: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 350px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .info-item {
+                padding: 1rem;
+            }
+
+            .map-container {
+                height: 350px;
+            }
+
+            .faq-question {
+                padding: 1.5rem;
+            }
+
+            .faq-question .question-text {
+                font-size: 1rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 1rem 1.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                S.S GRAND RESORT
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="dining.html">Dining</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li>
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="themeCheckbox">
+                            <input type="checkbox" id="themeCheckbox" />
+                            <div class="theme-slider"></div>
+                        </label>
+                    </div>
+                </li>
+                <li id="auth-container">
+                    <a href="signin.html" class="auth-btn">Login / Register</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    </section>
+
+    <!-- Contact Section - Enhanced -->
+    <section class="contact section">
+        <div class="container">
+            <h2 class="section-title">GET IN TOUCH</h2>
+            <p class="section-subtitle">We'd love to hear from you. Please fill out the form below or contact us
+                directly.</p>
+
+            <div class="contact-grid">
+                <div class="contact-form-wrapper">
+                    <div class="contact-form-header">
+                        <h3>Send Us a Message</h3>
+                        <p>Our team will get back to you within 24 hours</p>
+                    </div>
+                    <div class="contact-form">
+                        <div class="form-message" id="formMessage"></div>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name"><i class="fas fa-user"></i>Your Name</label>
+                                <input type="text" id="name" required>
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i>Your Email</label>
+                                <input type="email" id="email" required>
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject"><i class="fas fa-tag"></i>Subject</label>
+                                <input type="text" id="subject" required>
+                                <i class="fas fa-tag input-icon"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="message"><i class="fas fa-comment-alt"></i>Your Message</label>
+                                <textarea id="message" rows="5" required></textarea>
+                                <i class="fas fa-comment-alt input-icon"></i>
+                            </div>
+                            <div class="btn-container">
+                                <button type="submit" class="btn">Send Message <i
+                                        class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h3>Address</h3>
+                            <p>Ramapuram Beach Road, Kothapeta, near Chirala Engineering College, Prakasam - 523157</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 8688926636,+91 7569621305</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>resortmanagement97@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h3>Opening Hours</h3>
+                            <p>Monday - Sunday: 8:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <div>
+                            <h3>Follow Us</h3>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/ss_grand_chirala/"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com/ss_grand_chirala/"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.instagram.com/ss_grand_chirala/"><i
+                                        class="fab fa-instagram"></i></a>
+                                <a href="https://www.instagram.com/ss_grand_chirala/"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section - Enhanced -->
+    <section class="faq-section section">
+        <div class="container">
+            <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+            <p class="section-subtitle">Find answers to common questions about our resort</p>
+
+            <!-- FAQ Categories -->
+            <div class="faq-categories">
+                <button class="faq-category-btn active" data-category="all">All Questions</button>
+                <button class="faq-category-btn" data-category="booking">Booking</button>
+                <button class="faq-category-btn" data-category="facilities">Facilities</button>
+                <button class="faq-category-btn" data-category="services">Services</button>
+                <button class="faq-category-btn" data-category="policies">Policies</button>
+            </div>
+
+            <!-- FAQ Search -->
+            <div class="faq-search">
+                <input type="text" id="faqSearch" placeholder="Search for questions...">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item" data-category="booking">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <span>What are the check-in and check-out times?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Check-in time is from 2:00 PM, and check-out time is until 11:00 AM. Early check-in and late
+                            check-out may be available upon request and subject to availability.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="services">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <span>Do you offer airport transportation?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide airport transportation services. Please contact us at least 24 hours in
+                            advance to arrange your pick-up or drop-off. Our luxury vehicles ensure a comfortable
+                            journey to and from the airport.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="facilities">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <span>Is breakfast included in the room rate?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Breakfast is included in some of our room packages. Please check your reservation details or
+                            contact our reception for more information. We offer a variety of breakfast options
+                            including continental, American, and local cuisine.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="facilities">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-swimming-pool"></i>
+                            </div>
+                            <span>Do you have a swimming pool?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we have a beautiful outdoor swimming pool with sun loungers and poolside service. The
+                            pool is open from 8:00 AM to 8:00 PM. We also have a separate kids' pool and a poolside bar
+                            serving refreshments.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="facilities">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <span>Is parking available at the resort?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer complimentary parking for all our guests. The parking area is secure and
+                            monitored 24/7. Valet parking service is also available for your convenience.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="services">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <span>Do you accommodate special dietary requirements?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our restaurant can cater to various dietary needs including vegetarian, vegan,
+                            gluten-free, and allergies. Please inform us in advance so we can prepare accordingly. Our
+                            chefs are trained to handle special dietary requests with care.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="policies">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <span>What is your cancellation policy?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our cancellation policy varies based on room type and season. Generally, free cancellation is
+                            available up to 48 hours before check-in. Please review the specific terms during booking or
+                            contact our reservation team for detailed information.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="facilities">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <span>Is Wi-Fi available throughout the resort?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide complimentary high-speed Wi-Fi throughout the resort including all rooms,
+                            restaurants, and public areas. Premium internet access is also available for guests
+                            requiring faster speeds for business purposes.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="services">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <span>Do you have spa and wellness facilities?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, our resort features a full-service spa offering a range of treatments including
+                            massages, facials, and body therapies. We also have a fitness center, yoga pavilion, and
+                            meditation room for your wellness needs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="booking">
+                    <div class="faq-question">
+                        <div class="question-text">
+                            <div class="question-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <span>Do you allow children and pets?</span>
+                        </div>
+                        <div class="toggle-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We welcome children of all ages and offer family-friendly amenities including kids' club and
+                            playground. Well-behaved pets are allowed in designated rooms for an additional fee. Please
+                            inform us in advance if traveling with pets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section section">
+        <div class="container">
+            <h2 class="section-title">FIND US ON MAP</h2>
+            <p class="section-subtitle">Our resort is conveniently located near Chirala Engineering College with easy
+                access to the beach</p>
+
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3846.123456789!2d80.123456789!3d15.123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDA3JzI0LjQiTiA4MMKwMDcnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About SS Grand Resort</h3>
+                    <p>Welcome to SS Grand Resort, your perfect getaway destination. Experience luxury, comfort, and
+                        unparalleled hospitality at our beachfront resort.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+                        <a href="rooms.html"><i class="fas fa-chevron-right"></i> Rooms</a>
+                        <a href="dining.html"><i class="fas fa-chevron-right"></i> Dining</a>
+                        <a href="about.html"><i class="fas fa-chevron-right"></i> About</a>
+                        <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-chevron-right"></i> Spa & Wellness</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Beach Activities</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Event Planning</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Airport Transfer</a>
+                        <a href="#"><i class="fas fa-chevron-right"></i> Concierge Service</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Ramapuram Beach Road, Kothapeta</a>
+                        <a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 98765 43210</a>
+                        <a href="mailto:info@ssgrandresort.com"><i class="fas fa-envelope"></i>
+                            info@ssgrandresort.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 SS Grand Resort. All rights reserved. | <a href="#">Privacy Policy</a> | <a
+                        href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Menu toggle functionality
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Dark mode toggle (Switch UI) - Same as index.html
+        const themeCheckbox = document.getElementById('themeCheckbox');
+
+        // Load theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeCheckbox.checked = false; // OFF = Dark
+        } else {
+            document.body.classList.remove('dark-mode');
+            themeCheckbox.checked = true; // ON = Light
+        }
+
+        themeCheckbox.addEventListener('change', function () {
+            if (this.checked) {
+                // Switch ON = Light Mode
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Switch OFF = Dark Mode
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Authentication and Profile Management
+        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? 'http://localhost:5000/api'
+            : `http://${window.location.hostname}:5000/api`;
+
+        function updateAuthUI() {
+            const authContainer = document.getElementById('auth-container');
+            if (!authContainer) return;
+
+            const userData = localStorage.getItem('user');
+            if (userData) {
+                try {
+                    const user = JSON.parse(userData);
+                    const displayName = user.name || user.username || user.email || 'User';
+                    const initial = displayName.charAt(0).toUpperCase();
+
+                    authContainer.innerHTML = `
+                        <div class="profile-container">
+                            <div class="profile-circle" id="profileCircle">${initial}</div>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="dropdown-item" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    const profileCircle = document.getElementById('profileCircle');
+                    if (profileCircle) {
+                        profileCircle.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            const dropdown = document.getElementById('profileDropdown');
+                            if (dropdown) dropdown.classList.toggle('active');
+                        });
+                    }
+
+                    const logoutBtn = document.getElementById('logoutBtn');
+                    if (logoutBtn) {
+                        logoutBtn.addEventListener('click', logout);
+                    }
+
+                    document.addEventListener('click', function () {
+                        const dropdown = document.getElementById('profileDropdown');
+                        if (dropdown) dropdown.classList.remove('active');
+                    });
+                } catch (err) {
+                    console.error('Auth UI error:', err);
+                    authContainer.innerHTML = '<a href="signin.html" class="auth-btn">Login / Register</a>';
+                }
+            } else {
+                authContainer.innerHTML = '<a href="signin.html" class="auth-btn">Login / Register</a>';
+            }
+        }
+
+        async function logout() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userId = user ? user.id : null;
+
+            try {
+                await fetch(`${API_URL}/auth/logout`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId })
+                });
+            } catch (err) {
+                console.error('Logout logging failed:', err);
+            }
+
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        // Initialize auth UI on page load - run immediately + on DOMContentLoaded
+        updateAuthUI();
+        document.addEventListener('DOMContentLoaded', updateAuthUI);
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Enhanced FAQ functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+
+            question.addEventListener('click', () => {
+                // Toggle active class on clicked item
+                const isActive = item.classList.contains('active');
+
+                // Close all items first
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // FAQ Category Filter
+        const categoryBtns = document.querySelectorAll('.faq-category-btn');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                // Update active button
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.dataset.category;
+
+                // Filter FAQ items
+                faqItems.forEach(item => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                        // Add animation
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // FAQ Search Functionality
+        const faqSearch = document.getElementById('faqSearch');
+
+        faqSearch.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+
+            // Reset category buttons when searching
+            if (searchTerm) {
+                categoryBtns.forEach(btn => btn.classList.remove('active'));
+                categoryBtns[0].classList.add('active');
+            }
+        });
+
+        // Form submission handler
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Show loading state
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            // Send data to backend
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            fetch(`${API_URL}/contact`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Show success/error message
+                formMessage.textContent = data.msg || 'Message sent successfully!';
+                formMessage.className = `form-message ${data.msg && data.msg.includes('error') ? 'error' : 'success'}`;
+                formMessage.style.display = 'block';
+
+                if (!data.msg || !data.msg.toLowerCase().includes('error')) {
+                    contactForm.reset();
+                }
+            })
+            .catch(err => {
+                console.error("Contact submit error:", err);
+                formMessage.textContent = 'Failed to send message. Please try again later.';
+                formMessage.className = 'form-message error';
+                formMessage.style.display = 'block';
+            })
+            .finally(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.getElementById('newsletterForm');
+
+        newsletterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Show success message
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            const originalPlaceholder = emailInput.placeholder;
+
+            emailInput.value = '';
+            emailInput.placeholder = 'Thank you for subscribing!';
+            emailInput.style.background = '#d4edda';
+            emailInput.style.color = '#155724';
+
+            // Reset after 3 seconds
+            setTimeout(() => {
+                emailInput.placeholder = originalPlaceholder;
+                emailInput.style.background = '';
+                emailInput.style.color = '';
+            }, 3000);
+        });
+
+        // Back to top button functionality
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.info-item, .faq-item, .section-title');
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial state for animation
+        document.querySelectorAll('.info-item, .faq-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Run animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Run once on page load
+        animateOnScroll();
+    </script>
+</body>
+
+</html>

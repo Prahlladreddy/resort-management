@@ -1,0 +1,13 @@
+{
+  "name": "resort-admin-dashboard",
+  "version": "1.0.0",
+  "description": "Professional Admin Dashboard for S.S Grand Resort",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y browser-sync start --server --files \"**/*\"",
+    "dev": "npx -y browser-sync start --server --files \"**/*\""
+  },
+  "keywords": [],
+  "author": "Antigravity",
+  "license": "ISC"
+}
